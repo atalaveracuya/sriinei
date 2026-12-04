@@ -1,0 +1,15 @@
+v 3
+d sriinei: descarga modulos de microdatos del portal SRIENAHO del INEI (Peru)
+d
+d Descarga un modulo de microdatos (ENAHO, ENA, ENAPRES y otras encuestas)
+d del portal del INEI, armando la direccion de descarga a partir del codigo
+d de la encuesta y del modulo, y lo descomprime en la carpeta indicada.
+d
+d Autor: Andres Talavera Cuya
+d No es un producto oficial del INEI.
+d Licencia: GNU GPL v3
+d Distribution-Date: 20261204
+d
+f sriinei.ado
+f sriinei.sthlp
+f sriinei_es.sthlp
