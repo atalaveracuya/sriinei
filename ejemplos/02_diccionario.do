@@ -29,7 +29,7 @@ global CODIF "windows-1252"  // codificacion de las bases antiguas del INEI
 * de SPSS) tienen el texto en Windows-1252, no en Unicode: Stata 14+ las
 * muestra con simbolos raros (C?digo, A?O). Este do-file corrige las
 * etiquetas al escribir el diccionario, sin tocar las bases. Las bases se
-* corrigen en la etapa 1 (01_descargar.do, global TRADUCIR 1).
+* corrigen en la etapa 1 (01_descargar.do, opcion unicode de sriinei).
 
 * Texto en Windows-1252 -> Unicode (solo si no es Unicode valido)
 capture program drop a_unicode

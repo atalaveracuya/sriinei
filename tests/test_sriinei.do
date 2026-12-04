@@ -13,31 +13,88 @@ cscript "sriinei: pruebas sin internet" adofile sriinei
 local dir "`c(tmpdir)'/sriinei_test"
 capture mkdir "`dir'"
 
+* Registro falso de "ya descargado" para COD-ModuloN y formato
+capture program drop marca_falsa
+program define marca_falsa
+    args carpeta archivo tipo
+    tempname fh
+    file open `fh' using "`carpeta'/.sriinei_`archivo'_`tipo'.txt", ///
+        write text replace
+    file write `fh' "prueba" _n
+    file close `fh'
+end
+
 * --- 1) tipo() invalido -> error 198 ---------------------------------------
 rcof `"noisily sriinei, codigo(1) modulo(1) tipo(xls) destino("`dir'")"' == 198
+rcof `"noisily sriinei, codigo(1) modulo(1) tipo(stata xls) destino("`dir'")"' == 198
 
-* --- 2) falta una opcion obligatoria -> error 198 --------------------------
+* --- 2) falta una opcion obligatoria o modulo() invalido -> 198/121 --------
 rcof `"noisily sriinei, codigo(1) modulo(1) tipo(stata)"' == 198
+rcof `"noisily sriinei, codigo(1) modulo(abc) tipo(stata) destino("`dir'")"' == 121
 
-* --- 3) modulo ya descargado (existe el registro): se omite sin descargar --
-tempname fh
-file open `fh' using "`dir'/.sriinei_1-Modulo1_STATA.txt", write text replace
-file write `fh' "prueba" _n
-file close `fh'
-rcof `"noisily sriinei, codigo(1) modulo(1) tipo(stata) destino("`dir'")"' == 0
+* --- 3) nounzip no se combina con convertir/unicode -> 198 -----------------
+rcof `"noisily sriinei, codigo(1) modulo(1) tipo(spss) destino("`dir'") nounzip convertir"' == 198
 
-* --- 4) con nounzip, se revisa el propio .zip --------------------------------
-file open `fh' using "`dir'/1-Modulo1.zip", write text replace
-file write `fh' "prueba" _n
-file close `fh'
-rcof `"noisily sriinei, codigo(1) modulo(1) tipo(csv) destino("`dir'") nounzip"' == 0
+* --- 4) modulo ya descargado: se omite sin descargar ------------------------
+marca_falsa "`dir'" "1-Modulo1" "STATA"
+sriinei, codigo(1) modulo(1) tipo(stata) destino("`dir'")
+assert r(N_omitidos) == 1 & r(N_descargados) == 0 & r(N_fallidos) == 0
+assert "`r(tipo)'" == "STATA"
+assert "`r(modulos_omitidos)'" == "1"
 
 * --- 5) tipo() no distingue mayusculas -------------------------------------
-rcof `"noisily sriinei, codigo(1) modulo(1) tipo(STATA) destino("`dir'")"' == 0
+sriinei, codigo(1) modulo(1) tipo(STATA) destino("`dir'")
+assert r(N_omitidos) == 1
 
-* limpieza
-capture erase "`dir'/.sriinei_1-Modulo1_STATA.txt"
-capture erase "`dir'/1-Modulo1.zip"
-capture rmdir "`dir'"
+* --- 6) varios formatos: se usa el primero que ya este descargado ----------
+marca_falsa "`dir'" "1-Modulo2" "SPSS"
+sriinei, codigo(1) modulo(2) tipo(stata spss) destino("`dir'")
+assert "`r(tipo)'" == "SPSS"
+
+* --- 7) varios modulos (numlist) ---------------------------------------------
+sriinei, codigo(1) modulo(1/2) tipo(stata spss) destino("`dir'")
+assert r(N_omitidos) == 2
+assert "`r(modulos_omitidos)'" == "1 2"
+
+* --- 8) subcarpeta: el registro se busca en destino/COD-ModuloN ------------
+capture mkdir "`dir'/1-Modulo3"
+marca_falsa "`dir'/1-Modulo3" "1-Modulo3" "STATA"
+sriinei, codigo(1) modulo(3) tipo(stata) destino("`dir'") subcarpeta
+assert r(N_omitidos) == 1
+local c `"`r(carpetas)'"'
+assert `: word count `c'' == 1
+assert `"`: word 1 of `c''"' == "`dir'/1-Modulo3"
+
+* --- 9) con nounzip, se revisa el propio .zip -------------------------------
+tempname fh
+file open `fh' using "`dir'/1-Modulo4.zip", write text replace
+file write `fh' "prueba" _n
+file close `fh'
+sriinei, codigo(1) modulo(4) tipo(csv) destino("`dir'") nounzip
+assert r(N_omitidos) == 1
+
+* --- 10) destino con barras invertidas y barra final -------------------------
+local dir_win = subinstr("`dir'", "/", char(92), .) + char(92)
+sriinei, codigo(1) modulo(1) tipo(stata) destino("`dir_win'")
+assert r(N_omitidos) == 1
+
+* --- 11) crear carpetas con varios niveles ----------------------------------
+_sriinei_mkdir "`dir'/a/b/c"
+mata: assert(direxists(st_local("dir") + "/a/b/c"))
+
+* --- 12) no cambia la base en memoria ------------------------------------
+sysuse auto, clear
+sriinei, codigo(1) modulo(1) tipo(stata) destino("`dir'")
+assert _N == 74
+assert "`c(filename)'" != ""
+
+* --- limpieza ---------------------------------------------------------------
+foreach f in ".sriinei_1-Modulo1_STATA.txt" ".sriinei_1-Modulo2_SPSS.txt" ///
+    "1-Modulo4.zip" "1-Modulo3/.sriinei_1-Modulo3_STATA.txt" {
+    capture erase "`dir'/`f'"
+}
+foreach d in "1-Modulo3" "a/b/c" "a/b" "a" "" {
+    capture rmdir "`dir'/`d'"
+}
 
 di as result _n "Todas las pruebas pasaron."
