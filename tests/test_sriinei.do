@@ -48,6 +48,7 @@ end
 * --- 1) tipo() invalido -> error 198 ---------------------------------------
 rcof `"noisily sriinei, codigo(1) modulo(1) tipo(xls) destino("`dir'")"' == 198
 rcof `"noisily sriinei, codigo(1) modulo(1) tipo(stata xls) destino("`dir'")"' == 198
+rcof `"noisily sriinei, codigo(1) modulo(1) tipo(xls stata) destino("`dir'")"' == 198
 
 * --- 2) falta una opcion obligatoria o modulo() invalido -> 198/121 --------
 rcof `"noisily sriinei, codigo(1) modulo(1) tipo(stata)"' == 198
@@ -72,10 +73,13 @@ marca_falsa "`dir'" "1-Modulo2" "SPSS"
 sriinei, codigo(1) modulo(2) tipo(stata spss) destino("`dir'")
 assert "`r(tipo)'" == "SPSS"
 
-* --- 7) varios modulos (numlist) ---------------------------------------------
+* --- 7) varios modulos (numlist); el modulo 1 coincide con el PRIMER
+*        formato de la lista y el 2 con el segundo ---------------------------
 sriinei, codigo(1) modulo(1/2) tipo(stata spss) destino("`dir'")
 assert r(N_omitidos) == 2
 assert "`r(modulos_omitidos)'" == "1 2"
+sriinei, codigo(1) modulo(1) tipo(stata spss) destino("`dir'")
+assert "`r(tipo)'" == "STATA" & r(N_omitidos) == 1
 
 * --- 8) subcarpeta: el registro se busca en destino/COD-ModuloN ------------
 capture mkdir "`dir'/1-Modulo3"

@@ -23,15 +23,13 @@ program define sriinei, rclass
 
     * --- formatos: uno o varios, en orden de preferencia -------------------
     local tipos ""
+    local malo 0
     foreach t of local tipo {
         local t = upper("`t'")
-        if !inlist("`t'", "SPSS", "STATA", "CSV", "DBF") {
-            di as error "tipo() debe ser uno o varios de: stata spss csv dbf"
-            exit 198
-        }
+        if !inlist("`t'", "SPSS", "STATA", "CSV", "DBF") local malo 1
         local tipos : list tipos | t
     }
-    if "`tipos'" == "" {
+    if `malo' | "`tipos'" == "" {
         di as error "tipo() debe ser uno o varios de: stata spss csv dbf"
         exit 198
     }
@@ -140,26 +138,30 @@ program define _sriinei_uno, rclass
     local base "https://proyectos.inei.gob.pe/iinei/srienaho/descarga"
 
     * --- ya descargado? -------------------------------------------------------
+    * (se busca dentro del bucle y se sale despues de el: un exit dentro
+    *  de foreach no siempre termina el programa)
     if "`replace'" == "" {
+        local ya ""
         foreach t of local tipos {
-            local ya 0
             if "`sinzip'" != "" {
                 capture confirm file "`dir'/`archivo'.zip"
-                if _rc == 0 local ya 1
             }
             else {
                 capture confirm file "`dir'/.sriinei_`archivo'_`t'.txt"
-                if _rc == 0 local ya 1
             }
-            if `ya' {
-                di as text "`archivo' (`t') ya fue descargado en `dir'" ///
-                    " -- se omite (use replace para volver a descargar)"
-                return scalar rc = 0
-                return local estado "omitido"
-                return local tipo "`t'"
-                return local url "`base'/`t'/`archivo'.zip"
-                exit
+            if _rc == 0 {
+                local ya "`t'"
+                continue, break
             }
+        }
+        if "`ya'" != "" {
+            di as text "`archivo' (`ya') ya fue descargado en `dir'" ///
+                " -- se omite (use replace para volver a descargar)"
+            return scalar rc = 0
+            return local estado "omitido"
+            return local tipo "`ya'"
+            return local url "`base'/`ya'/`archivo'.zip"
+            exit
         }
     }
 
