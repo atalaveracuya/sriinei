@@ -106,9 +106,17 @@ datos que hubiera.
 
 {phang}
 {opt buscar(regex)} es una expresion regular (Unicode). Las variables cuyo
-nombre o etiqueta (en minusculas) la cumplen llevan {cmd:encontrada} = "si".
-Escriba {it:regex} en minusculas, p. ej.
-{cmd:buscar("latitud|longitud|^lat|^lon")}.
+nombre o etiqueta la cumplen llevan {cmd:encontrada} = "si". No distingue
+mayusculas ni tildes: {cmd:buscar("codigo")} encuentra "Código" y
+{cmd:buscar("P109")} encuentra {cmd:p109}. Ejemplos:
+
+{p2colset 9 36 38 2}{...}
+{p2col:{cmd:"latitud|longitud"}}contiene "latitud" o "longitud" ({cmd:|} = o){p_end}
+{p2col:{cmd:"ubigeo"}}contiene "ubigeo"{p_end}
+{p2col:{cmd:"^p109"}}empieza con p109 ({cmd:^} = empieza con); tambien p1091, p1092...{p_end}
+{p2col:{cmd:"^p109(?![0-9])"}}p109, p109_1, p109a, pero no p1091{p_end}
+{p2col:{cmd:"^lat|^lon"}}empieza con lat o lon; tambien trae palabras como "lateral"{p_end}
+{p2colreset}{...}
 
 {phang}
 {opt grupo(texto)} es el valor de la columna {cmd:grupo}; por defecto, la

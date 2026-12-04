@@ -108,8 +108,17 @@ in memory.
 
 {phang}
 {opt buscar(regex)} is a Unicode regular expression. Variables whose name
-or label (converted to lowercase) matches it get {cmd:encontrada} = "si".
-Write {it:regex} in lowercase, e.g. {cmd:buscar("latitud|longitud|^lat|^lon")}.
+or label matches it get {cmd:encontrada} = "si". The search ignores case
+and accents: {cmd:buscar("codigo")} finds "Código" and {cmd:buscar("P109")}
+finds {cmd:p109}. Examples:
+
+{p2colset 9 36 38 2}{...}
+{p2col:{cmd:"latitud|longitud"}}contains "latitud" or "longitud" ({cmd:|} = or){p_end}
+{p2col:{cmd:"ubigeo"}}contains "ubigeo"{p_end}
+{p2col:{cmd:"^p109"}}starts with p109 ({cmd:^} = starts with); also p1091, p1092...{p_end}
+{p2col:{cmd:"^p109(?![0-9])"}}p109, p109_1, p109a, but not p1091{p_end}
+{p2col:{cmd:"^lat|^lon"}}starts with lat or lon; also catches words like "lateral"{p_end}
+{p2colreset}{...}
 
 {phang}
 {opt grupo(text)} is the value stored in column {cmd:grupo}; by default

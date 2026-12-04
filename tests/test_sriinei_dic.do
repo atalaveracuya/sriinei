@@ -151,6 +151,20 @@ assert n_con_valor == 3 if variable == "lat"
 assert n_con_valor == 0 if base == "b.dta"
 di as result "ok 6: estadisticas"
 
+* --- 6b. buscar() sin distinguir mayusculas ni tildes ----------------------
+sriinei_dic, carpeta("`dir'") buscar("^LAT")
+assert "`r(variables_encontradas)'" == "lat"
+sriinei_dic, carpeta("`dir'") buscar("codigo")
+assert "`r(variables_encontradas)'" == "x"
+local codmay = "C" + uchar(211) + "DIGO"     // "CÓDIGO"
+sriinei_dic, carpeta("`dir'") buscar("`codmay'")
+assert "`r(variables_encontradas)'" == "x"
+sriinei_dic, carpeta("`dir'") buscar("^v(?![0-9])")
+assert r(N_encontradas) == 0
+sriinei_dic, carpeta("`dir'") buscar("^v1(?![0-9])")
+assert "`r(variables_encontradas)'" == "v1"
+di as result "ok 6b: buscar() sin mayusculas ni tildes"
+
 * --- 7. errores de sintaxis -------------------------------------------------
 rcof `"sriinei_dic, carpeta("`dir'") excel("`xls'") replace append"' == 198
 rcof `"sriinei_dic, carpeta("`dir'") append"' == 198

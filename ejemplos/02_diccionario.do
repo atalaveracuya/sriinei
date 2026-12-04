@@ -21,7 +21,7 @@ set more off
 
 global RAW "D:/BD_INEI/MICRODATOS"
 global ANIOS "2014"      // todos: "2014 2015 2016 2017 2018 2019 2021 2022 2023 2024 2025"
-local buscar "latitud|longitud|^lat|^lon"   // expresion regular, en minusculas
+local buscar "latitud|longitud"   // expresion regular; no distingue mayusculas ni tildes
 local opciones ""        // "estadisticas" = cuenta valores no vacios (mas lento)
 
 * el diccionario de todos los anios se arma de nuevo en cada corrida

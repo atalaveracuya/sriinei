@@ -48,6 +48,8 @@ program define sriinei_dic, rclass
             di as error `"buscar(`buscar') no es una expresion regular valida"'
             exit 198
         }
+        * sin tildes: se compara contra nombres y etiquetas sin tildes
+        local patron = ustrregexra(ustrnormalize(`"`buscar'"', "nfd"), "\p{Mn}", "")
     }
 
     if `"`excel'"' != "" {
@@ -171,8 +173,10 @@ program define sriinei_dic, rclass
                 }
                 local marca ""
                 if `"`buscar'"' != "" {
-                    if ustrregexm(ustrlower("`v'"), `"`buscar'"') | ///
-                       ustrregexm(ustrlower(`"`etq'"'), `"`buscar'"') {
+                    * sin distinguir mayusculas ni tildes
+                    local etq0 = ustrregexra(ustrnormalize(`"`etq'"', "nfd"), "\p{Mn}", "")
+                    if ustrregexm("`v'", `"`patron'"', 1) | ///
+                       ustrregexm(`"`etq0'"', `"`patron'"', 1) {
                         local marca "si"
                     }
                 }

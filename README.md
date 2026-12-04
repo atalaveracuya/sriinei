@@ -63,7 +63,7 @@ diccionario con las hojas `bases`, `variables`, `valores` y `errores`.
 ```stata
 sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") ///
     excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace ///
-    buscar("latitud|longitud|^lat|^lon")
+    buscar("latitud|longitud")
 ```
 
 | Opción | Qué es |
@@ -72,11 +72,21 @@ sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") ///
 | `excel()` | Libro de Excel de salida |
 | `saving()` | Guarda el diccionario de variables como `.dta` |
 | `replace` / `append` | Sobrescribe, o agrega filas (para juntar varios años) |
-| `buscar()` | Expresión regular: busca por nombre y etiqueta; marca con `encontrada = "si"` las variables cuyo nombre o etiqueta la cumplen |
+| `buscar()` | Expresión regular sobre nombre y etiqueta (sin distinguir mayúsculas ni tildes); marca con `encontrada = "si"` las que la cumplen |
 | `grupo()` | Valor de la columna `grupo`; por defecto el nombre de la carpeta (p. ej. `2014`) |
 | `estadisticas` | Cuenta los valores no vacíos de cada variable (carga cada base completa) |
 | `codificacion()` | Corrige en el diccionario las etiquetas en `windows-1252` (bases antiguas) |
 | `clear` | Deja el diccionario en memoria |
+
+Ejemplos de `buscar()`:
+
+| `buscar()` | Encuentra |
+|---|---|
+| `"latitud\|longitud"` | nombre o etiqueta que contiene "latitud" o "longitud" (`\|` = o) |
+| `"ubigeo"` | contiene "ubigeo" |
+| `"^p109"` | empieza con p109 (`^` = empieza con); también p1091, p1092… |
+| `"^p109(?![0-9])"` | p109, p109_1, p109a, pero no p1091 |
+| `"codigo"` | también "Código", "CODIGO" |
 
 No cambia los datos en memoria (salvo con `clear`) y de cada base lee solo
 la primera observación. Resultados: `r(N_bases)`, `r(N_variables)`,
