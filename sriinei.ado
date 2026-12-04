@@ -10,8 +10,8 @@ program define sriinei, rclass
     syntax , MODulo(numlist integer >0)      ///
              TIPO(string)                    ///
              DEStino(string)                 ///
-             [ CODENCuesta(integer -1)       ///
-               CODIgo(integer -1)            ///
+             [ CODENC(integer -1)            ///
+               CODigo(integer -1)            ///
                REPLACE                       ///
                NOUNzip                       ///
                SUBcarpeta                    ///
@@ -19,18 +19,18 @@ program define sriinei, rclass
                UNIcode                       ///
                CODIFicacion(string) ]
 
-    * --- codigo de la encuesta: codencuesta() (codigo() por compatibilidad)
-    if `codencuesta' != -1 & `codigo' != -1 {
-        di as error "use codencuesta() o codigo(), no ambas"
+    * --- codigo de la encuesta: codenc() (codigo() por compatibilidad) ---
+    if `codenc' != -1 & `codigo' != -1 {
+        di as error "use codenc() o codigo(), no ambas"
         exit 198
     }
-    if `codencuesta' == -1 & `codigo' == -1 {
-        di as error "option codencuesta() required"
+    if `codenc' == -1 & `codigo' == -1 {
+        di as error "option codenc() required"
         exit 198
     }
-    if `codencuesta' != -1 local codigo `codencuesta'
+    if `codenc' != -1 local codigo `codenc'
     if `codigo' < 1 {
-        di as error "codencuesta() debe ser un numero entero positivo"
+        di as error "codenc() debe ser un numero entero positivo"
         exit 198
     }
 
@@ -219,7 +219,7 @@ program define _sriinei_uno, rclass
         continue, break
     }
     if `rc' {
-        di as error "Error al descargar `archivo': revise codencuesta(), modulo() y tipo()"
+        di as error "Error al descargar `archivo': revise codenc(), modulo() y tipo()"
         di as error "en el portal https://proyectos.inei.gob.pe/microdatos/ y la conexion."
         if "`propia'" != "" capture rmdir "`dir'"
         return scalar rc = `rc'

@@ -24,7 +24,7 @@ SRIENAHO portal
 
 {p 8 17 2}
 {cmd:sriinei}{cmd:,}
-{opt codenc:uesta(#)}
+{opt codenc(#)}
 {opt mod:ulo(numlist)}
 {opt tipo(formats)}
 {opt des:tino(folder)}
@@ -34,7 +34,7 @@ SRIENAHO portal
 {synopthdr}
 {synoptline}
 {syntab:Required}
-{synopt:{opt codencuesta(#)}}"Codigo Encuesta" (survey code) on the portal{p_end}
+{synopt:{opt codenc(#)}}"Codigo Encuesta" (survey code) on the portal{p_end}
 {synopt:{opt modulo(numlist)}}one or more "Codigo Modulo" (module codes), e.g. {cmd:772/787 947}{p_end}
 {synopt:{opt tipo(formats)}}{cmd:stata}, {cmd:spss}, {cmd:csv} or {cmd:dbf}; several = in order of preference{p_end}
 {synopt:{opt destino(folder)}}folder where files are saved; created with all missing levels{p_end}
@@ -68,10 +68,10 @@ and others): it has no built-in catalog of surveys, years or modules,
 so it does not go out of date when new surveys are published.
 
 {pstd}
-{bf:How to find codencuesta() and modulo():} go to the microdata portal
+{bf:How to find codenc() and modulo():} go to the microdata portal
 ({browse "https://proyectos.inei.gob.pe/microdatos/"}), menu
 {it:Consulta por Encuesta}, and choose the survey, year and period. The
-table shows the {it:Codigo Encuesta} (goes in {opt codencuesta()}) and the
+table shows the {it:Codigo Encuesta} (goes in {opt codenc()}) and the
 {it:Codigo Modulo} of each module (goes in {opt modulo()}).
 
 
@@ -79,10 +79,9 @@ table shows the {it:Codigo Encuesta} (goes in {opt codencuesta()}) and the
 {title:Options}
 
 {phang}
-{opt codencuesta(#)} is the survey/round code: the
-{it:Codigo Encuesta} column on the portal. It can be abbreviated
-{cmd:codenc()}. For compatibility with earlier versions, {cmd:codigo()}
-is also accepted.
+{opt codenc(#)} is the survey/round code: the
+{it:Codigo Encuesta} column on the portal. For compatibility with
+earlier versions, {cmd:codigo()} is also accepted.
 
 {phang}
 {opt modulo(numlist)} is one or more module numbers, written as a
@@ -172,19 +171,19 @@ fails with {opt subcarpeta}, its folder is removed if it was left empty.
 {title:Examples}
 
 {pstd}One module in Stata format{p_end}
-{phang2}{cmd:. sriinei, codencuesta(701) modulo(1529) tipo(stata) destino("D:/ENA/2019")}{p_end}
+{phang2}{cmd:. sriinei, codenc(701) modulo(1529) tipo(stata) destino("D:/ENA/2019")}{p_end}
 
 {pstd}All modules of ENA 2014, each in its own folder, converted to .dta{p_end}
-{phang2}{cmd:. sriinei, codencuesta(505) modulo(772/787 947) tipo(spss) destino("D:/ENA/2014") subcarpeta convertir}{p_end}
+{phang2}{cmd:. sriinei, codenc(505) modulo(772/787 947) tipo(spss) destino("D:/ENA/2014") subcarpeta convertir}{p_end}
 
 {pstd}Stata format if available, otherwise SPSS converted to .dta; accents fixed{p_end}
-{phang2}{cmd:. sriinei, codencuesta(701) modulo(1529/1551) tipo(stata spss) destino("D:/ENA/2019") subcarpeta convertir unicode}{p_end}
+{phang2}{cmd:. sriinei, codenc(701) modulo(1529/1551) tipo(stata spss) destino("D:/ENA/2019") subcarpeta convertir unicode}{p_end}
 
 {pstd}Keep the .zip file without extracting it{p_end}
-{phang2}{cmd:. sriinei, codencuesta(1036) modulo(1895) tipo(csv) destino("D:/ENA/2025") nounzip}{p_end}
+{phang2}{cmd:. sriinei, codenc(1036) modulo(1895) tipo(csv) destino("D:/ENA/2025") nounzip}{p_end}
 
 {pstd}Use the stored results{p_end}
-{phang2}{cmd:. sriinei, codencuesta(868) modulo(1793/1813) tipo(stata) destino("D:/ENA/2021") subcarpeta}{p_end}
+{phang2}{cmd:. sriinei, codenc(868) modulo(1793/1813) tipo(stata) destino("D:/ENA/2021") subcarpeta}{p_end}
 {phang2}{cmd:. display "`r(modulos_fallidos)'"}{p_end}
 {phang2}{cmd:. foreach c in `r(carpetas)' {c 123}}{p_end}
 {phang2}{cmd:.     display "`c'"}{p_end}
