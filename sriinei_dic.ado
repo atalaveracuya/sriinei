@@ -7,7 +7,7 @@
 program define sriinei_dic, rclass
     version 14.0
     syntax , CARpeta(string) [ EXcel(string) REPLACE APPEND            ///
-        MARcar(string) GRUpo(string) CODIFicacion(string)                 ///
+        BUScar(string) GRUpo(string) CODIFicacion(string)                 ///
         ESTadisticas SAVing(string) CLEAR ]
 
     * ------------------------------------------------------------------
@@ -42,10 +42,10 @@ program define sriinei_dic, rclass
         exit 198
     }
 
-    if `"`marcar'"' != "" {
-        capture local prueba = ustrregexm("a", `"`marcar'"')
+    if `"`buscar'"' != "" {
+        capture local prueba = ustrregexm("a", `"`buscar'"')
         if _rc {
-            di as error `"marcar(`marcar') no es una expresion regular valida"'
+            di as error `"buscar(`buscar') no es una expresion regular valida"'
             exit 198
         }
     }
@@ -92,7 +92,7 @@ program define sriinei_dic, rclass
         long n_vars str244 etiqueta_base str244 archivo using `t_bases'
     quietly postfile `pv' str80 grupo str40 modulo str120 base int posicion ///
         str32 variable str10 tipo str16 formato str244 etiqueta           ///
-        str32 etiq_valores double n_con_valor str2 coincide               ///
+        str32 etiq_valores double n_con_valor str2 encontrada               ///
         str244 archivo using `t_vars'
     quietly postfile `pe' str80 grupo str244 archivo int rc ///
         str244 mensaje using `t_err'
@@ -170,9 +170,9 @@ program define sriinei_dic, rclass
                     local nval = r(N)
                 }
                 local marca ""
-                if `"`marcar'"' != "" {
-                    if ustrregexm(ustrlower("`v'"), `"`marcar'"') | ///
-                       ustrregexm(ustrlower(`"`etq'"'), `"`marcar'"') {
+                if `"`buscar'"' != "" {
+                    if ustrregexm(ustrlower("`v'"), `"`buscar'"') | ///
+                       ustrregexm(ustrlower(`"`etq'"'), `"`buscar'"') {
                         local marca "si"
                     }
                 }
@@ -218,11 +218,11 @@ program define sriinei_dic, rclass
     _sriinei_dic_orden posicion
     quietly save `t_vars', replace
     local nv = _N
-    quietly count if coincide == "si"
+    quietly count if encontrada == "si"
     local nc = r(N)
     local lista ""
     if `nc' {
-        quietly levelsof variable if coincide == "si", local(lista) clean
+        quietly levelsof variable if encontrada == "si", local(lista) clean
     }
 
     if `"`excel'"' != "" {
@@ -259,14 +259,14 @@ program define sriinei_dic, rclass
 
     di as text _n "Bases: " as result `nb' as text "   variables: " ///
         as result `nv' as text "   no legibles: " as result `ne'
-    if `"`marcar'"' != "" {
+    if `"`buscar'"' != "" {
         quietly use `t_vars', clear
         if `nc' {
-            di as text `"Variables que coinciden con "`marcar'":"'
-            list modulo base variable etiqueta if coincide == "si", ///
+            di as text `"Variables encontradas con "`buscar'":"'
+            list modulo base variable etiqueta if encontrada == "si", ///
                 noobs abbreviate(12) separator(0)
         }
-        else di as text `"Ninguna variable coincide con "`marcar'""'
+        else di as text `"No se encontraron variables con "`buscar'""'
     }
 
     if "`clear'" != "" {
@@ -275,7 +275,7 @@ program define sriinei_dic, rclass
         label data "Diccionario de variables (sriinei_dic)"
     }
 
-    return local variables_coinciden `"`lista'"'
+    return local variables_encontradas `"`lista'"'
     return local grupo    `"`grupo'"'
     return local carpeta  `"`carpeta'"'
     if `"`excel'"'  != "" return local excel  `"`excel'"'
@@ -283,7 +283,7 @@ program define sriinei_dic, rclass
     return scalar N_bases     = `nb'
     return scalar N_variables = `nv'
     return scalar N_errores   = `ne'
-    return scalar N_coinciden = `nc'
+    return scalar N_encontradas = `nc'
 end
 
 * Barras / y sin "/" final
@@ -374,7 +374,7 @@ program define _sriinei_dic_etiquetas
     label variable formato      "Formato"
     label variable etiqueta     "Etiqueta de la variable"
     label variable etiq_valores "Etiqueta de valores asignada"
-    label variable coincide     "si = nombre o etiqueta cumple marcar()"
+    label variable encontrada     "si = nombre o etiqueta cumple buscar()"
     label variable archivo      "Ruta relativa a carpeta()"
     capture label variable n_con_valor "Observaciones no vacias"
 end

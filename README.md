@@ -63,7 +63,7 @@ diccionario con las hojas `bases`, `variables`, `valores` y `errores`.
 ```stata
 sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") ///
     excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace ///
-    marcar("latitud|longitud|^lat|^lon")
+    buscar("latitud|longitud|^lat|^lon")
 ```
 
 | Opción | Qué es |
@@ -72,7 +72,7 @@ sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") ///
 | `excel()` | Libro de Excel de salida |
 | `saving()` | Guarda el diccionario de variables como `.dta` |
 | `replace` / `append` | Sobrescribe, o agrega filas (para juntar varios años) |
-| `marcar()` | Expresión regular: marca con `coincide = "si"` las variables cuyo nombre o etiqueta la cumplen |
+| `buscar()` | Expresión regular: busca por nombre y etiqueta; marca con `encontrada = "si"` las variables cuyo nombre o etiqueta la cumplen |
 | `grupo()` | Valor de la columna `grupo`; por defecto el nombre de la carpeta (p. ej. `2014`) |
 | `estadisticas` | Cuenta los valores no vacíos de cada variable (carga cada base completa) |
 | `codificacion()` | Corrige en el diccionario las etiquetas en `windows-1252` (bases antiguas) |
@@ -80,7 +80,7 @@ sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") ///
 
 No cambia los datos en memoria (salvo con `clear`) y de cada base lee solo
 la primera observación. Resultados: `r(N_bases)`, `r(N_variables)`,
-`r(N_errores)`, `r(N_coinciden)`, `r(variables_coinciden)`. Ver
+`r(N_errores)`, `r(N_encontradas)`, `r(variables_encontradas)`. Ver
 `help sriinei_dic_es`.
 
 ## Cambios

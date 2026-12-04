@@ -42,7 +42,7 @@ folder and its subfolders
 {synopt:{opt clear}}leave the variable dictionary in memory{p_end}
 
 {syntab:Content}
-{synopt:{opt mar:car(regex)}}flag variables whose name or label matches {it:regex}{p_end}
+{synopt:{opt bus:car(regex)}}flag variables whose name or label matches {it:regex}{p_end}
 {synopt:{opt gru:po(text)}}value of column {cmd:grupo}; default is the folder name{p_end}
 {synopt:{opt est:adisticas}}count nonmissing values of each variable (slower){p_end}
 {synopt:{opt codif:icacion(name)}}encoding of old datasets; default {cmd:windows-1252}{p_end}
@@ -66,7 +66,7 @@ The Excel workbook has these sheets:
 
 {p2colset 9 22 24 2}{...}
 {p2col:{cmd:bases}}one row per dataset: module, file, observations, variables, data label{p_end}
-{p2col:{cmd:variables}}one row per variable: module, file, position, name, type, format, label, value label, {cmd:coincide}{p_end}
+{p2col:{cmd:variables}}one row per variable: module, file, position, name, type, format, label, value label, {cmd:encontrada}{p_end}
 {p2col:{cmd:valores}}value labels: label name, value, text{p_end}
 {p2col:{cmd:errores}}files that could not be read (only if there are any){p_end}
 {p2colreset}{...}
@@ -107,9 +107,9 @@ apart.
 in memory.
 
 {phang}
-{opt marcar(regex)} is a Unicode regular expression. Variables whose name
-or label (converted to lowercase) matches it get {cmd:coincide} = "si".
-Write {it:regex} in lowercase, e.g. {cmd:marcar("latitud|longitud|^lat|^lon")}.
+{opt buscar(regex)} is a Unicode regular expression. Variables whose name
+or label (converted to lowercase) matches it get {cmd:encontrada} = "si".
+Write {it:regex} in lowercase, e.g. {cmd:buscar("latitud|longitud|^lat|^lon")}.
 
 {phang}
 {opt grupo(text)} is the value stored in column {cmd:grupo}; by default
@@ -147,7 +147,7 @@ already truncated in the datasets published by INEI.
 
 {pstd}Download the ENA 2014 and build its dictionary{p_end}
 {phang2}{cmd:. sriinei, codenc(505) modulo(772/787 947) tipo(spss) destino("D:/BD_INEI/MICRODATOS/2014") subcarpeta convertir unicode}{p_end}
-{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace marcar("latitud|longitud")}{p_end}
+{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace buscar("latitud|longitud")}{p_end}
 
 {pstd}One dictionary for several years{p_end}
 {phang2}{cmd:. foreach a in 2014 2015 2019 {c -(}}{p_end}
@@ -155,8 +155,8 @@ already truncated in the datasets published by INEI.
 {phang2}{cmd:. {c )-}}{p_end}
 
 {pstd}Explore the dictionary in Stata{p_end}
-{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") marcar("latitud|longitud") clear}{p_end}
-{phang2}{cmd:. list modulo base variable etiqueta if coincide == "si"}{p_end}
+{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") buscar("latitud|longitud") clear}{p_end}
+{phang2}{cmd:. list modulo base variable etiqueta if encontrada == "si"}{p_end}
 
 
 {marker results}{...}
@@ -170,12 +170,12 @@ already truncated in the datasets published by INEI.
 {synopt:{cmd:r(N_bases)}}number of datasets read{p_end}
 {synopt:{cmd:r(N_variables)}}number of variables{p_end}
 {synopt:{cmd:r(N_errores)}}number of files that could not be read{p_end}
-{synopt:{cmd:r(N_coinciden)}}number of variables matching {opt marcar()}{p_end}
+{synopt:{cmd:r(N_encontradas)}}number of variables matching {opt buscar()}{p_end}
 
 {p2col 5 26 30 2: Macros}{p_end}
 {synopt:{cmd:r(carpeta)}}folder scanned{p_end}
 {synopt:{cmd:r(grupo)}}value of column {cmd:grupo}{p_end}
-{synopt:{cmd:r(variables_coinciden)}}names of the variables matching {opt marcar()}{p_end}
+{synopt:{cmd:r(variables_encontradas)}}names of the variables matching {opt buscar()}{p_end}
 {synopt:{cmd:r(excel)}}Excel file written{p_end}
 {synopt:{cmd:r(saving)}}dataset saved{p_end}
 {p2colreset}{...}

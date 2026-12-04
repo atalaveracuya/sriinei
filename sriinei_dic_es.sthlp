@@ -42,7 +42,7 @@ de una carpeta y sus subcarpetas
 {synopt:{opt clear}}deja el diccionario de variables en memoria{p_end}
 
 {syntab:Contenido}
-{synopt:{opt mar:car(regex)}}marca las variables cuyo nombre o etiqueta cumple {it:regex}{p_end}
+{synopt:{opt bus:car(regex)}}marca las variables cuyo nombre o etiqueta cumple {it:regex}{p_end}
 {synopt:{opt gru:po(texto)}}valor de la columna {cmd:grupo}; por defecto, el nombre de la carpeta{p_end}
 {synopt:{opt est:adisticas}}cuenta los valores no vacios de cada variable (mas lento){p_end}
 {synopt:{opt codif:icacion(nombre)}}codificacion de las bases antiguas; por defecto {cmd:windows-1252}{p_end}
@@ -66,7 +66,7 @@ El libro de Excel tiene estas hojas:
 
 {p2colset 9 22 24 2}{...}
 {p2col:{cmd:bases}}una fila por base: modulo, archivo, observaciones, variables, etiqueta de la base{p_end}
-{p2col:{cmd:variables}}una fila por variable: modulo, archivo, posicion, nombre, tipo, formato, etiqueta, etiqueta de valores, {cmd:coincide}{p_end}
+{p2col:{cmd:variables}}una fila por variable: modulo, archivo, posicion, nombre, tipo, formato, etiqueta, etiqueta de valores, {cmd:encontrada}{p_end}
 {p2col:{cmd:valores}}etiquetas de valores: nombre, valor, texto{p_end}
 {p2col:{cmd:errores}}archivos que no se pudieron leer (solo si hay){p_end}
 {p2colreset}{...}
@@ -105,10 +105,10 @@ carpetas (por ejemplo, varios anios); use {opt grupo()} para distinguirlas.
 datos que hubiera.
 
 {phang}
-{opt marcar(regex)} es una expresion regular (Unicode). Las variables cuyo
-nombre o etiqueta (en minusculas) la cumplen llevan {cmd:coincide} = "si".
+{opt buscar(regex)} es una expresion regular (Unicode). Las variables cuyo
+nombre o etiqueta (en minusculas) la cumplen llevan {cmd:encontrada} = "si".
 Escriba {it:regex} en minusculas, p. ej.
-{cmd:marcar("latitud|longitud|^lat|^lon")}.
+{cmd:buscar("latitud|longitud|^lat|^lon")}.
 
 {phang}
 {opt grupo(texto)} es el valor de la columna {cmd:grupo}; por defecto, la
@@ -146,7 +146,7 @@ preguntas largas ya vienen recortadas en las bases que publica el INEI.
 
 {pstd}Descargar la ENA 2014 y armar su diccionario{p_end}
 {phang2}{cmd:. sriinei, codenc(505) modulo(772/787 947) tipo(spss) destino("D:/BD_INEI/MICRODATOS/2014") subcarpeta convertir unicode}{p_end}
-{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace marcar("latitud|longitud")}{p_end}
+{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace buscar("latitud|longitud")}{p_end}
 
 {pstd}Un solo diccionario de varios anios{p_end}
 {phang2}{cmd:. foreach a in 2014 2015 2019 {c -(}}{p_end}
@@ -154,8 +154,8 @@ preguntas largas ya vienen recortadas en las bases que publica el INEI.
 {phang2}{cmd:. {c )-}}{p_end}
 
 {pstd}Revisar el diccionario en Stata{p_end}
-{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") marcar("latitud|longitud") clear}{p_end}
-{phang2}{cmd:. list modulo base variable etiqueta if coincide == "si"}{p_end}
+{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") buscar("latitud|longitud") clear}{p_end}
+{phang2}{cmd:. list modulo base variable etiqueta if encontrada == "si"}{p_end}
 
 
 {marker results}{...}
@@ -169,12 +169,12 @@ preguntas largas ya vienen recortadas en las bases que publica el INEI.
 {synopt:{cmd:r(N_bases)}}numero de bases leidas{p_end}
 {synopt:{cmd:r(N_variables)}}numero de variables{p_end}
 {synopt:{cmd:r(N_errores)}}numero de archivos que no se pudieron leer{p_end}
-{synopt:{cmd:r(N_coinciden)}}numero de variables que cumplen {opt marcar()}{p_end}
+{synopt:{cmd:r(N_encontradas)}}numero de variables que cumplen {opt buscar()}{p_end}
 
 {p2col 5 26 30 2: Macros}{p_end}
 {synopt:{cmd:r(carpeta)}}carpeta recorrida{p_end}
 {synopt:{cmd:r(grupo)}}valor de la columna {cmd:grupo}{p_end}
-{synopt:{cmd:r(variables_coinciden)}}nombres de las variables que cumplen {opt marcar()}{p_end}
+{synopt:{cmd:r(variables_encontradas)}}nombres de las variables que cumplen {opt buscar()}{p_end}
 {synopt:{cmd:r(excel)}}archivo de Excel escrito{p_end}
 {synopt:{cmd:r(saving)}}base guardada{p_end}
 {p2colreset}{...}

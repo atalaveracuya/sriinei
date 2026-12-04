@@ -72,24 +72,24 @@ file open `fh' using "`dir'/2-Modulo5/malo.dta", write text replace
 file write `fh' "esto no es una base de Stata" _n
 file close `fh'
 
-* --- 1. conteos, marcar, codificacion y clear -----------------------------
+* --- 1. conteos, buscar, codificacion y clear -----------------------------
 sysuse auto, clear
-sriinei_dic, carpeta("`dir'") marcar("latitud|^lat") clear
+sriinei_dic, carpeta("`dir'") buscar("latitud|^lat") clear
 assert r(N_bases) == 2
 assert r(N_variables) == 5
 assert r(N_errores) == 1
-assert r(N_coinciden) == 1
-assert "`r(variables_coinciden)'" == "lat"
+assert r(N_encontradas) == 1
+assert "`r(variables_encontradas)'" == "lat"
 assert _N == 5
-assert coincide == "si" if variable == "lat"
-assert coincide == ""   if variable != "lat"
+assert encontrada == "si" if variable == "lat"
+assert encontrada == ""   if variable != "lat"
 assert etiqueta == "C" + uchar(243) + "digo" if variable == "x"
 assert etiq_valores == "sn" if variable == "x"
 assert modulo == "1-Modulo1" if base == "a.dta"
 assert modulo == "2-Modulo5" if base == "b.dta"
 assert grupo == substr("`dir'", strrpos("`dir'", "/") + 1, .)
 assert posicion[1] == 1 & variable[1] == "id"
-di as result "ok 1: conteos, marcar, codificacion, clear"
+di as result "ok 1: conteos, buscar, codificacion, clear"
 
 * --- 2. sin clear: los datos en memoria no cambian ------------------------
 sysuse auto, clear
@@ -108,7 +108,7 @@ di as result "ok 3: ruta normalizada"
 
 * --- 4. excel: replace y append ------------------------------------------
 local xls "`dir'/dic.xlsx"
-sriinei_dic, carpeta("`dir'") excel("`xls'") grupo(2014) marcar("lat")
+sriinei_dic, carpeta("`dir'") excel("`xls'") grupo(2014) buscar("lat")
 confirm file "`xls'"
 assert "`r(excel)'" == "`xls'"
 rcof `"sriinei_dic, carpeta("`dir'") excel("`xls'")"' == 602
