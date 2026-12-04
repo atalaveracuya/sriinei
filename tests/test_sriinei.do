@@ -88,7 +88,9 @@ sriinei, codigo(1) modulo(3) tipo(stata) destino("`dir'") subcarpeta
 assert r(N_omitidos) == 1
 local c `"`r(carpetas)'"'
 assert `: word count `c'' == 1
-assert `"`: word 1 of `c''"' == "`dir'/1-Modulo3"
+* sriinei devuelve las rutas con "/" (en Windows c(tmpdir) usa "\")
+local esperado = subinstr("`dir'/1-Modulo3", char(92), "/", .)
+assert `"`: word 1 of `c''"' == "`esperado'"
 
 * --- 9) con nounzip, se revisa el propio .zip -------------------------------
 tempname fh
