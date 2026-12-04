@@ -7,8 +7,26 @@
 * ===========================================================================
 clear all
 * usar la version de sriinei de este repositorio, no una instalada
+capture confirm file "sriinei.ado"
+if _rc {
+    di as error "Ejecute este do-file desde la carpeta raiz del repositorio:"
+    di as error `"  cd "ruta/a/sriinei"  y luego  do tests/test_sriinei.do"'
+    di as error "Carpeta actual: `c(pwd)'"
+    exit 601
+}
 adopath ++ "`c(pwd)'"
 cscript "sriinei: pruebas sin internet" adofile sriinei
+
+* confirmar que se esta probando la version del repositorio
+quietly findfile sriinei.ado
+local usado "`r(fn)'"
+mata: st_local("esperado", pathjoin(st_global("c(pwd)"), "sriinei.ado"))
+if subinstr(lower("`usado'"), char(92), "/", .) != ///
+   subinstr(lower("`esperado'"), char(92), "/", .) {
+    di as error "Se esta usando `usado'"
+    di as error "en vez de `esperado'."
+    exit 459
+}
 
 local dir "`c(tmpdir)'/sriinei_test"
 capture mkdir "`dir'"
