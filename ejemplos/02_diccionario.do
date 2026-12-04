@@ -11,7 +11,7 @@
 * Hojas: bases (una fila por base), variables (una fila por variable),
 * valores (etiquetas de valores) y errores (archivos que no se pudieron leer).
 * La columna "encontrada" marca las variables cuyo nombre o etiqueta cumple
-* lo buscado en buscar (por ejemplo, latitud y longitud): filtre por ella en Excel.
+* lo buscado en buscar (por ejemplo, ubigeo y factor de expansion): filtre por ella en Excel.
 *
 * Antes corra 01_descargar.do (ETAPA 1). Requiere sriinei 1.1.0 o posterior
 * (que incluye sriinei_dic). Ayuda: help sriinei_dic_es
@@ -21,7 +21,7 @@ set more off
 
 global RAW "D:/BD_INEI/MICRODATOS"
 global ANIOS "2014"      // todos: "2014 2015 2016 2017 2018 2019 2021 2022 2023 2024 2025"
-local buscar "latitud|longitud"   // expresion regular; no distingue mayusculas ni tildes
+local buscar "ubigeo|factor"   // expresion regular; no distingue mayusculas ni tildes
 local opciones ""        // "estadisticas" = cuenta valores no vacios (mas lento)
 
 * el diccionario de todos los anios se arma de nuevo en cada corrida

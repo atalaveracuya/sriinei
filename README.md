@@ -63,7 +63,7 @@ diccionario con las hojas `bases`, `variables`, `valores` y `errores`.
 ```stata
 sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") ///
     excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace ///
-    buscar("latitud|longitud")
+    buscar("ubigeo|factor")
 ```
 
 | Opción | Qué es |
@@ -82,8 +82,8 @@ Ejemplos de `buscar()`:
 
 | `buscar()` | Encuentra |
 |---|---|
-| `"latitud\|longitud"` | nombre o etiqueta que contiene "latitud" o "longitud" (`\|` = o) |
-| `"ubigeo"` | contiene "ubigeo" |
+| `"ubigeo\|factor"` | nombre o etiqueta que contiene "ubigeo" o "factor" (`\|` = o) |
+| `"ubigeo"` | contiene "ubigeo" (ubicación geográfica) |
 | `"^p109"` | empieza con p109 (`^` = empieza con); también p1091, p1092… |
 | `"^p109(?![0-9])"` | p109, p109_1, p109a, pero no p1091 |
 | `"codigo"` | también "Código", "CODIGO" |
@@ -114,8 +114,8 @@ En [`ejemplos/`](ejemplos/) hay dos do-files que se usan uno después del otro:
    lista de módulos de la Encuesta Nacional Agropecuaria (ENA) 2014-2025.
 2. **`02_diccionario.do`**: con `sriinei_dic`, arma un diccionario de
    variables en Excel por año y otro con todos los años (bases, variables, etiquetas de valores), y marca
-   las variables que coinciden con una búsqueda (por ejemplo latitud y
-   longitud).
+   las variables que coinciden con una búsqueda (por ejemplo, el ubigeo y
+   el factor de expansión).
 
 ## Pruebas
 

@@ -113,11 +113,11 @@ and accents: {cmd:buscar("codigo")} finds "Código" and {cmd:buscar("P109")}
 finds {cmd:p109}. Examples:
 
 {p2colset 9 36 38 2}{...}
-{p2col:{cmd:"latitud|longitud"}}contains "latitud" or "longitud" ({cmd:|} = or){p_end}
-{p2col:{cmd:"ubigeo"}}contains "ubigeo"{p_end}
+{p2col:{cmd:"ubigeo|factor"}}contains "ubigeo" or "factor" ({cmd:|} = or){p_end}
+{p2col:{cmd:"ubigeo"}}contains "ubigeo" (geographic code){p_end}
 {p2col:{cmd:"^p109"}}starts with p109 ({cmd:^} = starts with); also p1091, p1092...{p_end}
 {p2col:{cmd:"^p109(?![0-9])"}}p109, p109_1, p109a, but not p1091{p_end}
-{p2col:{cmd:"^lat|^lon"}}starts with lat or lon; also catches words like "lateral"{p_end}
+{p2col:{cmd:"^fac"}}starts with fac; also catches words like "facilidad"{p_end}
 {p2colreset}{...}
 
 {phang}
@@ -156,7 +156,7 @@ already truncated in the datasets published by INEI.
 
 {pstd}Download the ENA 2014 and build its dictionary{p_end}
 {phang2}{cmd:. sriinei, codenc(505) modulo(772/787 947) tipo(spss) destino("D:/BD_INEI/MICRODATOS/2014") subcarpeta convertir unicode}{p_end}
-{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace buscar("latitud|longitud")}{p_end}
+{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace buscar("ubigeo|factor")}{p_end}
 
 {pstd}One dictionary for several years{p_end}
 {phang2}{cmd:. foreach a in 2014 2015 2019 {c -(}}{p_end}
@@ -164,7 +164,7 @@ already truncated in the datasets published by INEI.
 {phang2}{cmd:. {c )-}}{p_end}
 
 {pstd}Explore the dictionary in Stata{p_end}
-{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") buscar("latitud|longitud") clear}{p_end}
+{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") buscar("ubigeo|factor") clear}{p_end}
 {phang2}{cmd:. list modulo base variable etiqueta if encontrada == "si"}{p_end}
 
 

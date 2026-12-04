@@ -111,11 +111,11 @@ mayusculas ni tildes: {cmd:buscar("codigo")} encuentra "Código" y
 {cmd:buscar("P109")} encuentra {cmd:p109}. Ejemplos:
 
 {p2colset 9 36 38 2}{...}
-{p2col:{cmd:"latitud|longitud"}}contiene "latitud" o "longitud" ({cmd:|} = o){p_end}
-{p2col:{cmd:"ubigeo"}}contiene "ubigeo"{p_end}
+{p2col:{cmd:"ubigeo|factor"}}contiene "ubigeo" o "factor" ({cmd:|} = o){p_end}
+{p2col:{cmd:"ubigeo"}}contiene "ubigeo" (ubicacion geografica){p_end}
 {p2col:{cmd:"^p109"}}empieza con p109 ({cmd:^} = empieza con); tambien p1091, p1092...{p_end}
 {p2col:{cmd:"^p109(?![0-9])"}}p109, p109_1, p109a, pero no p1091{p_end}
-{p2col:{cmd:"^lat|^lon"}}empieza con lat o lon; tambien trae palabras como "lateral"{p_end}
+{p2col:{cmd:"^fac"}}empieza con fac; tambien trae palabras como "facilidad"{p_end}
 {p2colreset}{...}
 
 {phang}
@@ -154,7 +154,7 @@ preguntas largas ya vienen recortadas en las bases que publica el INEI.
 
 {pstd}Descargar la ENA 2014 y armar su diccionario{p_end}
 {phang2}{cmd:. sriinei, codenc(505) modulo(772/787 947) tipo(spss) destino("D:/BD_INEI/MICRODATOS/2014") subcarpeta convertir unicode}{p_end}
-{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace buscar("latitud|longitud")}{p_end}
+{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace buscar("ubigeo|factor")}{p_end}
 
 {pstd}Un solo diccionario de varios anios{p_end}
 {phang2}{cmd:. foreach a in 2014 2015 2019 {c -(}}{p_end}
@@ -162,7 +162,7 @@ preguntas largas ya vienen recortadas en las bases que publica el INEI.
 {phang2}{cmd:. {c )-}}{p_end}
 
 {pstd}Revisar el diccionario en Stata{p_end}
-{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") buscar("latitud|longitud") clear}{p_end}
+{phang2}{cmd:. sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") buscar("ubigeo|factor") clear}{p_end}
 {phang2}{cmd:. list modulo base variable etiqueta if encontrada == "si"}{p_end}
 
 
