@@ -105,11 +105,11 @@ local dir_win = subinstr("`dir'", "/", char(92), .) + char(92)
 sriinei, codigo(1) modulo(1) tipo(stata) destino("`dir_win'")
 assert r(N_omitidos) == 1
 
-* --- 11) crear carpetas con varios niveles ----------------------------------
-_sriinei_mkdir "`dir'/a/b/c"
-mata: assert(direxists(st_local("dir") + "/a/b/c"))
+* (La creacion de carpetas con varios niveles se prueba en la prueba real
+*  con descarga: los programas internos de sriinei no se pueden llamar
+*  desde fuera del .ado.)
 
-* --- 12) no cambia la base en memoria ------------------------------------
+* --- 11) no cambia la base en memoria ------------------------------------
 sysuse auto, clear
 sriinei, codigo(1) modulo(1) tipo(stata) destino("`dir'")
 assert _N == 74
@@ -120,7 +120,7 @@ foreach f in ".sriinei_1-Modulo1_STATA.txt" ".sriinei_1-Modulo2_SPSS.txt" ///
     "1-Modulo4.zip" "1-Modulo3/.sriinei_1-Modulo3_STATA.txt" {
     capture erase "`dir'/`f'"
 }
-foreach d in "1-Modulo3" "a/b/c" "a/b" "a" "" {
+foreach d in "1-Modulo3" "" {
     capture rmdir "`dir'/`d'"
 }
 
