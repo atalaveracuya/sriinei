@@ -3,6 +3,8 @@
 Comando de Stata para descargar módulos de microdatos del portal
 [SRIENAHO del INEI (Perú)](https://proyectos.inei.gob.pe/microdatos/):
 ENAHO, ENA, ENAPRES y cualquier otra encuesta publicada en el portal.
+Incluye `sriinei_dic`, que arma un diccionario de variables en Excel de
+las bases descargadas.
 
 > No es un producto oficial del INEI.
 
@@ -11,6 +13,7 @@ ENAHO, ENA, ENAPRES y cualquier otra encuesta publicada en el portal.
 ```stata
 net install sriinei, from("https://raw.githubusercontent.com/atalaveracuya/sriinei/main") replace
 help sriinei_es
+help sriinei_dic_es
 ```
 
 Requiere Stata 14 o posterior.
@@ -52,8 +55,37 @@ Si el `unzipfile` de Stata no puede descomprimir el archivo (nombres con
 tildes o eñes, archivos zip64), `sriinei` usa la herramienta del sistema:
 `tar` o PowerShell en Windows 10/11, `unzip` en Mac/Linux.
 
+## Diccionario de variables: `sriinei_dic`
+
+Recorre una carpeta y sus subcarpetas, abre cada base `.dta` y arma un
+diccionario con las hojas `bases`, `variables`, `valores` y `errores`.
+
+```stata
+sriinei_dic, carpeta("D:/BD_INEI/MICRODATOS/2014") ///
+    excel("D:/BD_INEI/MICRODATOS/2014/diccionario_2014.xlsx") replace ///
+    marcar("latitud|longitud|^lat|^lon")
+```
+
+| Opción | Qué es |
+|---|---|
+| `carpeta()` | Carpeta a recorrer (con sus subcarpetas) |
+| `excel()` | Libro de Excel de salida |
+| `saving()` | Guarda el diccionario de variables como `.dta` |
+| `replace` / `append` | Sobrescribe, o agrega filas (para juntar varios años) |
+| `marcar()` | Expresión regular: marca con `coincide = "si"` las variables cuyo nombre o etiqueta la cumplen |
+| `grupo()` | Valor de la columna `grupo`; por defecto el nombre de la carpeta (p. ej. `2014`) |
+| `estadisticas` | Cuenta los valores no vacíos de cada variable (carga cada base completa) |
+| `codificacion()` | Corrige en el diccionario las etiquetas en `windows-1252` (bases antiguas) |
+| `clear` | Deja el diccionario en memoria |
+
+No cambia los datos en memoria (salvo con `clear`) y de cada base lee solo
+la primera observación. Resultados: `r(N_bases)`, `r(N_variables)`,
+`r(N_errores)`, `r(N_coinciden)`, `r(variables_coinciden)`. Ver
+`help sriinei_dic_es`.
+
 ## Cambios
 
+- **sriinei_dic 1.0.0**: nuevo comando para el diccionario de variables.
 - **1.1.0**: `codenc()` reemplaza a `codigo()` (que se sigue
   aceptando); varios módulos por llamada; opciones `subcarpeta`,
   `convertir`, `unicode` y `codificacion()`; varios formatos en `tipo()`;
@@ -70,8 +102,8 @@ En [`ejemplos/`](ejemplos/) hay dos do-files que se usan uno después del otro:
    cada módulo en su propia carpeta (`<año>/<COD>-Modulo<N>/`), convierte
    SPSS/DBF a `.dta` y corrige las tildes de las bases antiguas. Trae la
    lista de módulos de la Encuesta Nacional Agropecuaria (ENA) 2014-2025.
-2. **`02_diccionario.do`**: arma un diccionario de variables en Excel por año
-   y otro con todos los años (bases, variables, etiquetas de valores), y marca
+2. **`02_diccionario.do`**: con `sriinei_dic`, arma un diccionario de
+   variables en Excel por año y otro con todos los años (bases, variables, etiquetas de valores), y marca
    las variables que coinciden con una búsqueda (por ejemplo latitud y
    longitud).
 
@@ -81,6 +113,7 @@ Desde la carpeta raíz del repositorio:
 
 ```stata
 do tests/test_sriinei.do
+do tests/test_sriinei_dic.do
 ```
 
 Estas pruebas no necesitan conexión a internet.

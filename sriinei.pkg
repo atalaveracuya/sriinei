@@ -4,8 +4,9 @@ d
 d Descarga modulos de microdatos (ENAHO, ENA, ENAPRES y otras encuestas)
 d del portal del INEI a partir del codigo de la encuesta y de los modulos,
 d los descomprime (una carpeta por modulo, opcional), convierte SPSS/DBF a
-d .dta y corrige las tildes de las bases antiguas.
-d Version 1.1.0
+d .dta y corrige las tildes de las bases antiguas. Incluye sriinei_dic,
+d que arma un diccionario de variables (Excel) de las bases descargadas.
+d sriinei 1.1.0, sriinei_dic 1.0.0
 d
 d Autor: Andres Talavera Cuya
 d No es un producto oficial del INEI.
@@ -15,3 +16,6 @@ d
 f sriinei.ado
 f sriinei.sthlp
 f sriinei_es.sthlp
+f sriinei_dic.ado
+f sriinei_dic.sthlp
+f sriinei_dic_es.sthlp
