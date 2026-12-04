@@ -21,8 +21,11 @@ cscript "sriinei: pruebas sin internet" adofile sriinei
 quietly findfile sriinei.ado
 local usado "`r(fn)'"
 mata: st_local("esperado", pathjoin(st_global("c(pwd)"), "sriinei.ado"))
-if subinstr(lower("`usado'"), char(92), "/", .) != ///
-   subinstr(lower("`esperado'"), char(92), "/", .) {
+foreach x in usado esperado {
+    local `x' = subinstr(lower("``x''"), char(92), "/", .)
+    local `x' = subinstr("``x''", "//", "/", .)
+}
+if "`usado'" != "`esperado'" {
     di as error "Se esta usando `usado'"
     di as error "en vez de `esperado'."
     exit 459
