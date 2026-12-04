@@ -7,16 +7,32 @@
 program define sriinei, rclass
     version 14.0
 
-    syntax , CODigo(integer)                 ///
-             MODulo(numlist integer >0)      ///
+    syntax , MODulo(numlist integer >0)      ///
              TIPO(string)                    ///
              DEStino(string)                 ///
-             [ REPLACE                       ///
+             [ CODENCuesta(integer -1)       ///
+               CODIgo(integer -1)            ///
+               REPLACE                       ///
                NOUNzip                       ///
                SUBcarpeta                    ///
                CONVertir                     ///
                UNIcode                       ///
                CODIFicacion(string) ]
+
+    * --- codigo de la encuesta: codencuesta() (codigo() por compatibilidad)
+    if `codencuesta' != -1 & `codigo' != -1 {
+        di as error "use codencuesta() o codigo(), no ambas"
+        exit 198
+    }
+    if `codencuesta' == -1 & `codigo' == -1 {
+        di as error "option codencuesta() required"
+        exit 198
+    }
+    if `codencuesta' != -1 local codigo `codencuesta'
+    if `codigo' < 1 {
+        di as error "codencuesta() debe ser un numero entero positivo"
+        exit 198
+    }
 
     * Stata puede guardar la opcion nounzip como "nounzip" o como "unzip"
     local sinzip = cond("`nounzip'`unzip'" != "", "sinzip", "")
@@ -203,7 +219,7 @@ program define _sriinei_uno, rclass
         continue, break
     }
     if `rc' {
-        di as error "Error al descargar `archivo': revise codigo(), modulo() y tipo()"
+        di as error "Error al descargar `archivo': revise codencuesta(), modulo() y tipo()"
         di as error "en el portal https://proyectos.inei.gob.pe/microdatos/ y la conexion."
         if "`propia'" != "" capture rmdir "`dir'"
         return scalar rc = `rc'

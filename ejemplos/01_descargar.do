@@ -65,7 +65,7 @@ foreach d of local descargas {
 
     di _n as text "{hline 70}" _n as result "`anio'" as text ///
         ": encuesta `cod', modulos `mods' (`tipo')" _n "{hline 70}"
-    capture noisily sriinei, codigo(`cod') modulo(`mods') tipo(`tipo') ///
+    capture noisily sriinei, codencuesta(`cod') modulo(`mods') tipo(`tipo') ///
         destino("$RAW/`anio'") subcarpeta convertir unicode
     if _rc {
         local resumen `"`resumen' "`anio': error r(`=_rc')""'

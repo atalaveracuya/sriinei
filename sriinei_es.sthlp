@@ -24,7 +24,7 @@ SRIENAHO del INEI (Peru)
 
 {p 8 17 2}
 {cmd:sriinei}{cmd:,}
-{opt cod:igo(#)}
+{opt codenc:uesta(#)}
 {opt mod:ulo(numlist)}
 {opt tipo(formatos)}
 {opt des:tino(carpeta)}
@@ -34,7 +34,7 @@ SRIENAHO del INEI (Peru)
 {synopthdr:opciones}
 {synoptline}
 {syntab:Obligatorias}
-{synopt:{opt codigo(#)}}"Codigo Encuesta" en el portal{p_end}
+{synopt:{opt codencuesta(#)}}"Codigo Encuesta" en el portal{p_end}
 {synopt:{opt modulo(numlist)}}uno o varios "Codigo Modulo", p.ej. {cmd:772/787 947}{p_end}
 {synopt:{opt tipo(formatos)}}{cmd:stata}, {cmd:spss}, {cmd:csv} o {cmd:dbf}; varios = en orden de preferencia{p_end}
 {synopt:{opt destino(carpeta)}}carpeta donde se guarda; se crea con todos sus niveles{p_end}
@@ -68,10 +68,10 @@ ENAPRES y otras): no trae un catalogo propio de encuestas, anios o
 modulos, asi que no se desactualiza cuando se publican encuestas nuevas.
 
 {pstd}
-{bf:Como encontrar codigo() y modulo():} entre al portal de microdatos
+{bf:Como encontrar codencuesta() y modulo():} entre al portal de microdatos
 ({browse "https://proyectos.inei.gob.pe/microdatos/"}), menu
 {it:Consulta por Encuesta}, elija la encuesta, el anio y el periodo. La
-tabla muestra el {it:Codigo Encuesta} (va en {opt codigo()}) y el
+tabla muestra el {it:Codigo Encuesta} (va en {opt codencuesta()}) y el
 {it:Codigo Modulo} de cada modulo (va en {opt modulo()}).
 
 
@@ -79,7 +79,10 @@ tabla muestra el {it:Codigo Encuesta} (va en {opt codigo()}) y el
 {title:Opciones}
 
 {phang}
-{opt codigo(#)} es el codigo de la encuesta/ronda.
+{opt codencuesta(#)} es el codigo de la encuesta/ronda: la columna
+{it:Codigo Encuesta} del portal. Se puede abreviar {cmd:codenc()}. Por
+compatibilidad con versiones anteriores tambien se acepta
+{cmd:codigo()}.
 
 {phang}
 {opt modulo(numlist)} es uno o varios numeros de modulo, escritos como
@@ -169,19 +172,19 @@ con {opt subcarpeta}, se borra su carpeta si quedo vacia.
 {title:Ejemplos}
 
 {pstd}Un modulo en formato Stata{p_end}
-{phang2}{cmd:. sriinei, codigo(701) modulo(1529) tipo(stata) destino("D:/ENA/2019")}{p_end}
+{phang2}{cmd:. sriinei, codencuesta(701) modulo(1529) tipo(stata) destino("D:/ENA/2019")}{p_end}
 
 {pstd}Todos los modulos de la ENA 2014, cada uno en su carpeta, convertidos a .dta{p_end}
-{phang2}{cmd:. sriinei, codigo(505) modulo(772/787 947) tipo(spss) destino("D:/ENA/2014") subcarpeta convertir}{p_end}
+{phang2}{cmd:. sriinei, codencuesta(505) modulo(772/787 947) tipo(spss) destino("D:/ENA/2014") subcarpeta convertir}{p_end}
 
 {pstd}Formato Stata si existe; si no, SPSS convertido a .dta; con las tildes corregidas{p_end}
-{phang2}{cmd:. sriinei, codigo(701) modulo(1529/1551) tipo(stata spss) destino("D:/ENA/2019") subcarpeta convertir unicode}{p_end}
+{phang2}{cmd:. sriinei, codencuesta(701) modulo(1529/1551) tipo(stata spss) destino("D:/ENA/2019") subcarpeta convertir unicode}{p_end}
 
 {pstd}Dejar el .zip sin descomprimir{p_end}
-{phang2}{cmd:. sriinei, codigo(1036) modulo(1895) tipo(csv) destino("D:/ENA/2025") nounzip}{p_end}
+{phang2}{cmd:. sriinei, codencuesta(1036) modulo(1895) tipo(csv) destino("D:/ENA/2025") nounzip}{p_end}
 
 {pstd}Usar los resultados guardados{p_end}
-{phang2}{cmd:. sriinei, codigo(868) modulo(1793/1813) tipo(stata) destino("D:/ENA/2021") subcarpeta}{p_end}
+{phang2}{cmd:. sriinei, codencuesta(868) modulo(1793/1813) tipo(stata) destino("D:/ENA/2021") subcarpeta}{p_end}
 {phang2}{cmd:. display "`r(modulos_fallidos)'"}{p_end}
 {phang2}{cmd:. foreach c in `r(carpetas)' {c 123}}{p_end}
 {phang2}{cmd:.     display "`c'"}{p_end}

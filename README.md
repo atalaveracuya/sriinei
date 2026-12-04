@@ -19,16 +19,16 @@ Requiere Stata 14 o posterior.
 
 ```stata
 * un módulo
-sriinei, codigo(701) modulo(1529) tipo(stata) destino("D:/BD_INEI/MICRODATOS/2019")
+sriinei, codencuesta(701) modulo(1529) tipo(stata) destino("D:/BD_INEI/MICRODATOS/2019")
 
 * todos los módulos de la ENA 2014, uno por carpeta, convertidos a .dta
-sriinei, codigo(505) modulo(772/787 947) tipo(spss) ///
+sriinei, codencuesta(505) modulo(772/787 947) tipo(spss) ///
     destino("D:/BD_INEI/MICRODATOS/2014") subcarpeta convertir unicode
 ```
 
 | Opción | Qué es |
 |---|---|
-| `codigo(#)` | "Código Encuesta" en la página *Consulta por Encuesta* del portal |
+| `codencuesta(#)` | "Código Encuesta" en la página *Consulta por Encuesta* del portal. Abreviable `codenc()`; `codigo()` sigue funcionando |
 | `modulo(numlist)` | Uno o varios "Código Módulo", p. ej. `772/787 947` |
 | `tipo()` | `stata`, `spss`, `csv` o `dbf`. Con varios (`tipo(stata spss)`) usa el primero que exista |
 | `destino()` | Carpeta donde se guarda; se crea con todos los niveles que falten |
@@ -54,7 +54,8 @@ tildes o eñes, archivos zip64), `sriinei` usa la herramienta del sistema:
 
 ## Cambios
 
-- **1.1.0**: varios módulos por llamada; opciones `subcarpeta`,
+- **1.1.0**: `codencuesta()` reemplaza a `codigo()` (que se sigue
+  aceptando); varios módulos por llamada; opciones `subcarpeta`,
   `convertir`, `unicode` y `codificacion()`; varios formatos en `tipo()`;
   crea carpetas con varios niveles; resultados en `r()`; no deja archivos
   ni carpetas vacías cuando una descarga falla.
