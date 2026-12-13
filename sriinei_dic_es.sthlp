@@ -8,6 +8,7 @@
 {viewerjumpto "Observaciones" "sriinei_dic_es##remarks"}{...}
 {viewerjumpto "Ejemplos" "sriinei_dic_es##examples"}{...}
 {viewerjumpto "Resultados guardados" "sriinei_dic_es##results"}{...}
+{viewerjumpto "Como citar" "sriinei_dic_es##citation"}{...}
 {viewerjumpto "Autor" "sriinei_dic_es##author"}{...}
 {hline}
 {title:Titulo}
@@ -187,6 +188,19 @@ preguntas largas ya vienen recortadas en las bases que publica el INEI.
 {synopt:{cmd:r(saving)}}base guardada{p_end}
 {p2colreset}{...}
 
+
+{marker citation}{...}
+{title:Como citar}
+
+{pstd}
+Instalar o actualizar desde SSC con {cmd:ssc install sriinei, replace}.
+Citar como:
+
+{pstd}
+Andres Talavera Cuya. 2026. SRIINEI: Stata module to download microdata
+modules from Peru's INEI official statistics portal. Statistical Software
+Components S459821, Boston College Department of Economics.
+{browse "https://ideas.repec.org/c/boc/bocode/s459821.html"}
 
 {marker author}{...}
 {title:Autor}

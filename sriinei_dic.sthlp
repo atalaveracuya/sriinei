@@ -8,6 +8,7 @@
 {viewerjumpto "Remarks" "sriinei_dic##remarks"}{...}
 {viewerjumpto "Examples" "sriinei_dic##examples"}{...}
 {viewerjumpto "Stored results" "sriinei_dic##results"}{...}
+{viewerjumpto "Citation" "sriinei_dic##citation"}{...}
 {viewerjumpto "Author" "sriinei_dic##author"}{...}
 {hline}
 {title:Title}
@@ -189,6 +190,19 @@ already truncated in the datasets published by INEI.
 {synopt:{cmd:r(saving)}}dataset saved{p_end}
 {p2colreset}{...}
 
+
+{marker citation}{...}
+{title:Citation}
+
+{pstd}
+Install or update from SSC with {cmd:ssc install sriinei, replace}.
+Please cite as:
+
+{pstd}
+Andres Talavera Cuya. 2026. SRIINEI: Stata module to download microdata
+modules from Peru's INEI official statistics portal. Statistical Software
+Components S459821, Boston College Department of Economics.
+{browse "https://ideas.repec.org/c/boc/bocode/s459821.html"}
 
 {marker author}{...}
 {title:Author}

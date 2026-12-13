@@ -10,10 +10,18 @@ las bases descargadas.
 
 ## Instalación
 
+Desde SSC (Statistical Software Components, Boston College):
+
 ```stata
-net install sriinei, from("https://raw.githubusercontent.com/atalaveracuya/sriinei/main") replace
+ssc install sriinei, replace
 help sriinei_es
 help sriinei_dic_es
+```
+
+O la versión en desarrollo, desde este repositorio:
+
+```stata
+net install sriinei, from("https://raw.githubusercontent.com/atalaveracuya/sriinei/main") replace
 ```
 
 Requiere Stata 14 o posterior.
@@ -127,6 +135,13 @@ do tests/test_sriinei_dic.do
 ```
 
 Estas pruebas no necesitan conexión a internet.
+
+## Cómo citar
+
+> Talavera Cuya, A. (2026). *SRIINEI: Stata module to download microdata
+> modules from Peru's INEI official statistics portal*. Statistical
+> Software Components S459821, Boston College Department of Economics.
+> https://ideas.repec.org/c/boc/bocode/s459821.html
 
 ## Autor y licencia
 

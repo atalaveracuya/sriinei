@@ -7,6 +7,7 @@
 {viewerjumpto "Remarks" "sriinei##remarks"}{...}
 {viewerjumpto "Examples" "sriinei##examples"}{...}
 {viewerjumpto "Stored results" "sriinei##results"}{...}
+{viewerjumpto "Citation" "sriinei##citation"}{...}
 {viewerjumpto "Author" "sriinei##author"}{...}
 {hline}
 {title:Title}
@@ -218,6 +219,19 @@ With a single module, also:
 {synopt:{cmd:r(convertidos)}}.dta files created with {opt convertir}{p_end}
 {p2colreset}{...}
 
+
+{marker citation}{...}
+{title:Citation}
+
+{pstd}
+Install or update from SSC with {cmd:ssc install sriinei, replace}.
+Please cite as:
+
+{pstd}
+Andres Talavera Cuya. 2026. SRIINEI: Stata module to download microdata
+modules from Peru's INEI official statistics portal. Statistical Software
+Components S459821, Boston College Department of Economics.
+{browse "https://ideas.repec.org/c/boc/bocode/s459821.html"}
 
 {marker author}{...}
 {title:Author}
