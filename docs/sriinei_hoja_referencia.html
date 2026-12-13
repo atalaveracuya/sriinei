@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>sriinei - hoja de referencia</title>
+<style>
+@page{size:A4 landscape;margin:9mm}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:7.7pt;color:#1d2433;margin:0;line-height:1.25}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #b3122e;padding-bottom:4px;margin-bottom:6px}
+h1{font-size:19pt;margin:0;color:#b3122e;letter-spacing:.5px}
+h1 small{font-size:10pt;color:#444;font-weight:400;margin-left:8px}
+.meta{text-align:right;font-size:7.8pt;color:#555}
+.cols{column-count:4;column-gap:6mm}
+section{break-inside:avoid;margin-bottom:7px}
+h2{font-size:9pt;margin:0 0 3px;color:#fff;background:#1d2433;padding:2px 6px;border-radius:2px}
+h3{font-size:8.8pt;margin:5px 0 2px;color:#b3122e}
+code,pre{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:6.9pt}
+pre{background:#f3f4f7;border-left:3px solid #b3122e;padding:4px 6px;margin:2px 0 4px;white-space:pre-wrap;word-break:break-word}
+table{width:100%;border-collapse:collapse;margin:2px 0 3px}
+td{padding:1.5px 3px;vertical-align:top;border-bottom:1px solid #e3e5ea}
+td:first-child{white-space:nowrap;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:6.9pt;color:#0b4f8a;width:1%}
+.note{font-size:7.6pt;color:#555}
+.tip{background:#fff6e5;border:1px solid #f0d49a;padding:4px 6px;border-radius:3px;font-size:7.8pt}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ccc;padding-top:3px;font-size:7.4pt;color:#666;display:flex;justify-content:space-between}
+</style></head><body>
+<header>
+ <h1>sriinei <small>Microdatos del INEI (Perú) en Stata · hoja de referencia</small></h1>
+ <div class="meta">sriinei 1.1.0 · sriinei_dic 1.0.0 · Stata 14+<br>Andrés Talavera Cuya</div>
+</header>
+<div class="cols">
+
+<section><h2>Instalar</h2>
+<pre>ssc install sriinei, replace</pre>
+<span class="note">o la última versión desde GitHub:</span>
+<pre>net install sriinei, from("https://raw.githubusercontent.com/atalaveracuya/sriinei/main") replace</pre>
+<pre>help sriinei_es
+help sriinei_dic_es</pre>
+</section>
+
+<section><h2>¿Dónde encuentro los códigos?</h2>
+Portal <code>proyectos.inei.gob.pe/microdatos</code> → <b>Consulta por Encuesta</b> → elegir encuesta, año y periodo.
+<table>
+<tr><td>Código Encuesta</td><td>va en <code>codenc()</code></td></tr>
+<tr><td>Código Módulo</td><td>va en <code>modulo()</code></td></tr>
+</table>
+</section>
+
+<section><h2>sriinei · descargar</h2>
+<pre>sriinei, codenc(#) modulo(numlist) tipo(formato) destino(carpeta) [opciones]</pre>
+<h3>Obligatorias</h3>
+<table>
+<tr><td>codenc(#)</td><td>código de la encuesta (<code>codigo()</code> también vale)</td></tr>
+<tr><td>modulo(numlist)</td><td>uno o varios: <code>772/787 947</code> = del 772 al 787 y el 947</td></tr>
+<tr><td>tipo()</td><td><code>stata</code>, <code>spss</code>, <code>csv</code> o <code>dbf</code>; con varios usa el primero que exista</td></tr>
+<tr><td>destino()</td><td>carpeta de destino; se crea si no existe</td></tr>
+</table>
+<h3>Opcionales</h3>
+<table>
+<tr><td>subcarpeta</td><td>cada módulo en <code>destino/COD-ModuloN</code></td></tr>
+<tr><td>convertir</td><td>pasa los <code>.sav</code>/<code>.dbf</code> a <code>.dta</code> (SPSS: Stata 16+)</td></tr>
+<tr><td>unicode</td><td>corrige tildes y eñes de bases antiguas (respaldo en <code>bak.stunicode</code>)</td></tr>
+<tr><td>codificacion()</td><td>codificación de esas bases; por defecto <code>windows-1252</code></td></tr>
+<tr><td>replace</td><td>vuelve a descargar lo ya descargado</td></tr>
+<tr><td>nounzip</td><td>deja el <code>.zip</code> sin descomprimir</td></tr>
+</table>
+<span class="note">Lo ya descargado se omite: el mismo comando se puede volver a correr. Si un módulo falla, sigue con los demás.</span>
+</section>
+
+<section><h2>sriinei · ejemplos</h2>
+<pre>* un módulo
+sriinei, codenc(701) modulo(1529) tipo(stata) ///
+    destino("D:/INEI/2019")
+
+* ENA 2014 completa, un módulo por carpeta, en .dta
+sriinei, codenc(505) modulo(772/787 947) tipo(spss) ///
+    destino("D:/INEI/2014") subcarpeta convertir unicode</pre>
+</section>
+
+<section><h2>sriinei · resultados en r()</h2>
+<table>
+<tr><td>r(N_descargados)</td><td>módulos descargados</td></tr>
+<tr><td>r(N_omitidos)</td><td>ya estaban descargados</td></tr>
+<tr><td>r(N_fallidos)</td><td>no se pudieron descargar</td></tr>
+<tr><td>r(modulos_fallidos)</td><td>lista de los que fallaron</td></tr>
+<tr><td>r(carpetas)</td><td>carpetas creadas (con <code>subcarpeta</code>)</td></tr>
+<tr><td>r(destino)</td><td>carpeta de destino</td></tr>
+</table>
+</section>
+
+<section><h2>sriinei_dic · diccionario de variables</h2>
+<pre>sriinei_dic, carpeta(carpeta) [opciones]</pre>
+Recorre la carpeta y sus subcarpetas y describe cada base <code>.dta</code>.
+<table>
+<tr><td>carpeta()</td><td>carpeta a recorrer (obligatoria)</td></tr>
+<tr><td>excel()</td><td>libro de Excel de salida</td></tr>
+<tr><td>saving()</td><td>guarda el diccionario como <code>.dta</code></td></tr>
+<tr><td>replace / append</td><td>sobrescribe, o agrega filas (varios años)</td></tr>
+<tr><td>buscar()</td><td>marca con <code>encontrada = "si"</code> las variables cuyo nombre o etiqueta cumple la expresión</td></tr>
+<tr><td>grupo()</td><td>valor de la columna <code>grupo</code>; por defecto el nombre de la carpeta</td></tr>
+<tr><td>estadisticas</td><td>cuenta valores no vacíos (más lento)</td></tr>
+<tr><td>codificacion()</td><td>corrige etiquetas <code>windows-1252</code></td></tr>
+<tr><td>clear</td><td>deja el diccionario en memoria</td></tr>
+</table>
+<h3>Hojas del Excel</h3>
+<table>
+<tr><td>bases</td><td>una fila por base: módulo, archivo, obs., variables</td></tr>
+<tr><td>variables</td><td>nombre, tipo, formato, etiqueta, etiqueta de valores, <code>encontrada</code></td></tr>
+<tr><td>valores</td><td>etiquetas de valores: código → texto</td></tr>
+<tr><td>errores</td><td>archivos que no se pudieron leer</td></tr>
+</table>
+<span class="note">No cambia los datos en memoria (salvo <code>clear</code>) y de cada base lee solo la primera observación.</span>
+</section>
+
+<section><h2>buscar() · expresiones útiles</h2>
+No distingue mayúsculas ni tildes.
+<table>
+<tr><td>"latitud|longitud"</td><td>contiene latitud <b>o</b> longitud</td></tr>
+<tr><td>"ubigeo"</td><td>contiene ubigeo</td></tr>
+<tr><td>"^p109"</td><td>empieza con p109 (también p1091…)</td></tr>
+<tr><td>"^p109(?![0-9])"</td><td>p109, p109_1, p109a; no p1091</td></tr>
+<tr><td>"codigo"</td><td>también Código, CODIGO</td></tr>
+</table>
+<span class="note"><code>|</code> = o · <code>^</code> = empieza con · <code>(?![0-9])</code> = sin otro número después</span>
+</section>
+
+<section><h2>sriinei_dic · ejemplos</h2>
+<pre>* diccionario de un año
+sriinei_dic, carpeta("D:/INEI/2014") ///
+    excel("D:/INEI/2014/dic_2014.xlsx") replace ///
+    buscar("latitud|longitud")
+
+* todos los años en un solo Excel
+foreach a in 2014 2015 2016 {
+    sriinei_dic, carpeta("D:/INEI/`a'") ///
+        excel("D:/INEI/dic_todos.xlsx") append
+}
+
+* revisar en Stata
+sriinei_dic, carpeta("D:/INEI/2014") buscar("ubigeo") clear
+list modulo base variable etiqueta if encontrada == "si"</pre>
+<span class="note">Resultados: <code>r(N_bases)</code>, <code>r(N_variables)</code>, <code>r(N_errores)</code>, <code>r(N_encontradas)</code>, <code>r(variables_encontradas)</code>.</span>
+</section>
+
+
+
+<section><h2>Problemas frecuentes</h2>
+<div class="tip">
+<b>«option … not allowed»</b> → hay una versión vieja cargada: <code>discard</code> o reinicie Stata; verifique con <code>which sriinei</code>.<br>
+<b>Tildes raras (C?digo)</b> → use <code>unicode</code> al descargar.<br>
+<b>.sav no se convierte</b> → requiere Stata 16 o posterior.<br>
+<b>Excel no se escribe</b> → ciérrelo antes de correr el comando.
+</div>
+</section>
+
+</div>
+<footer><span>github.com/atalaveracuya/sriinei · SSC: S459821</span><span>No es un producto oficial del INEI · Licencia GNU GPL v3</span></footer>
+</body></html>

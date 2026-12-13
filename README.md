@@ -18,6 +18,11 @@ help sriinei_dic_es
 
 Requiere Stata 14 o posterior.
 
+## Hoja de referencia
+
+Resumen de una página con la sintaxis, las opciones y ejemplos de `sriinei`
+y `sriinei_dic`: [`docs/sriinei_hoja_referencia.pdf`](docs/sriinei_hoja_referencia.pdf).
+
 ## Uso
 
 ```stata
